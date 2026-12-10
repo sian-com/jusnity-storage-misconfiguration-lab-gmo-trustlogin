@@ -101,7 +101,7 @@ docker compose up -d --build
 ./scripts/reproduce.sh
 ```
 
-`reproduce.sh` は最大40秒まで起動を待ち、5つの検査のうち1件でも期待と違えば終了コード 1 で止まります。すべて通ると最後に `ALL VULNERABILITY REPRODUCTION CHECKS PASSED` と出ます。
+`reproduce.sh` は起動を1秒おきに最大40回確かめてから5つの検査を行い、1件でも期待と違えば終了コード 1 で止まります。すべて通ると最後に `ALL VULNERABILITY REPRODUCTION CHECKS PASSED` と出ます。
 
 ### 2. 4つの層を修正する
 
