@@ -1,4 +1,4 @@
-name: jusnity-lab-b2-08-main
+name: jusnity-lab-b2-08-solution
 
 services:
   objstore:
@@ -20,6 +20,9 @@ services:
     environment:
       STORE_URL: http://objstore:9000
       STORE_SERVICE_KEY: demo_store_service_key_change_me
+      STORE_LINK_KEY: demo_link_signing_key_change_me
+      LINK_TTL_SECONDS: "3600"
+      POSTURE_SWEEP_SECONDS: "5"
       ASSET_BASE_URL: http://127.0.0.1:${LAB_ASSET_PORT:-18421}
     depends_on:
       objstore:

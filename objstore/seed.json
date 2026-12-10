@@ -33,7 +33,7 @@
       ]
     },
     {
-      "zone": "brand-assets",
+      "zone": "ops-private",
       "key": "bulk/t-1001/attr-template-a1f04c2e.csv",
       "age_days": 700,
       "lines": [
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "zone": "brand-assets",
+      "zone": "ops-private",
       "key": "bulk/t-1001/member-import-errors-5b7d90aa.csv",
       "age_days": 280,
       "lines": [
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "zone": "brand-assets",
+      "zone": "ops-private",
       "key": "bulk/t-1002/attr-errors-c03e6f18.csv",
       "age_days": 3,
       "lines": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "zone": "brand-assets",
+      "zone": "ops-private",
       "key": "contracts/contract-ledger.csv",
       "age_days": 400,
       "lines": [

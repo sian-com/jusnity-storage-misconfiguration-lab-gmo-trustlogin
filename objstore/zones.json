@@ -3,7 +3,17 @@
     "brand-assets": {
       "purpose": "企業ロゴとアプリのアイコン画像の配信",
       "public_read": true,
-      "public_list": true
+      "public_list": false,
+      "allowed_suffixes": [".svg", ".png"]
+    },
+    "ops-private": {
+      "purpose": "一括操作の一時ファイルと契約管理ファイルの保管（非公開）",
+      "public_read": false,
+      "public_list": false,
+      "max_link_ttl_seconds": 3600,
+      "lifecycle": [
+        {"prefix": "bulk/", "expire_days": 30}
+      ]
     }
   }
 }
