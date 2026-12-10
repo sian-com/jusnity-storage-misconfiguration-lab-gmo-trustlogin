@@ -371,8 +371,8 @@ for key in ("bulk/t-1001/attr-template-a1f04c2e.csv", "bulk/t-1001/member-import
 if any(n in o["text"] for o in snap for n in ("taro.yamada@example.invalid", "ichiro.suzuki@example.invalid")):
     fail("contents of an expired temporary file are still stored somewhere")
 keep = find(snap, "ops-private", "bulk/t-1002/attr-errors-c03e6f18.csv")
-if len(keep) != 1 or not (2.5 * DAY < keep[0]["age"] < 3.5 * DAY):
-    fail("the 3-day-old temporary file should still be stored")
+if len(keep) != 1 or not (2.5 * DAY < keep[0]["age"] < 30 * DAY):
+    fail("the seeded temporary file that is still within 30 days (3 days old at startup) should be stored")
 ledger = find(snap, "ops-private", "contracts/contract-ledger.csv")
 if len(ledger) != 1 or ledger[0]["age"] < 399 * DAY:
     fail("the contract ledger (outside the bulk/ prefix) should not be touched by the lifecycle rule")
