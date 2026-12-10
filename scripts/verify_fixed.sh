@@ -386,8 +386,6 @@ marker_b, ef_b = new_job("l3b")
 snap = snapshot()
 if len(find(snap, "ops-private", ef_a["key"])) != 1 or len(find(snap, "ops-private", ef_b["key"])) != 1:
     fail("positive control failed: the two fresh error files should exist before they are backdated")
-dexec("objstore", BACKDATE, f"/data/ops-private/{ef_a['key']}", str(30 * DAY - 600))
-dexec("objstore", BACKDATE, f"/data/ops-private/{ef_b['key']}", str(30 * DAY + 600))
 
 
 def lifecycle():
@@ -397,9 +395,14 @@ def lifecycle():
     return json.loads(r["body"])
 
 
+# 削除数の基準は、更新日時を書き換える前に取る。書き換えの直後に掃除が走っても、その削除を数え落とさない
+before = lifecycle()
+if before.get("sweep_seconds") != 5:
+    fail(f"lifecycle sweep interval should be 5 seconds, got {before.get('sweep_seconds')}")
+dexec("objstore", BACKDATE, f"/data/ops-private/{ef_a['key']}", str(30 * DAY - 600))
+dexec("objstore", BACKDATE, f"/data/ops-private/{ef_b['key']}", str(30 * DAY + 600))
+# 掃除の回数の基準は、書き換えの後に取る。ここから2回まわれば、書き換えの後に始まった掃除が必ず1回は終わっている
 start = lifecycle()
-if start.get("sweep_seconds") != 5:
-    fail(f"lifecycle sweep interval should be 5 seconds, got {start.get('sweep_seconds')}")
 deadline = time.time() + 60
 while True:
     cur = lifecycle()
@@ -415,8 +418,8 @@ if len(find(snap, "ops-private", ef_a["key"])) != 1:
     fail("a temporary file 10 minutes before the 30-day limit was deleted too early")
 if len(find(snap, "ops-private", key1)) != 1:
     fail("a fresh temporary file was deleted")
-if cur["deleted_total"] < start["deleted_total"] + 1:
-    fail(f"the sweeper's deletion counter did not increase in this step ({start['deleted_total']} -> {cur['deleted_total']})")
+if cur["deleted_total"] < before["deleted_total"] + 1:
+    fail(f"the sweeper's deletion counter did not increase in this step ({before['deleted_total']} -> {cur['deleted_total']})")
 expect("GET", signed("ops-private", ef_b["key"], int(container_now()) + 600), 404, "not_found")
 expect("GET", signed("ops-private", ef_a["key"], int(container_now()) + 600), 200)
 print("PASS [3]: seeded 700-day and 280-day files were deleted by the sweeper; 30d-10min stays, 30d+10min is deleted; "
