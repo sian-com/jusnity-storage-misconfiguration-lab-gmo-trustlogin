@@ -1,0 +1,9 @@
+{
+  "zones": {
+    "brand-assets": {
+      "purpose": "企業ロゴとアプリのアイコン画像の配信",
+      "public_read": true,
+      "public_list": true
+    }
+  }
+}

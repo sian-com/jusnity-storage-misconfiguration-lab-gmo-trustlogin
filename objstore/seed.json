@@ -1,0 +1,76 @@
+{
+  "objects": [
+    {
+      "zone": "brand-assets",
+      "key": "logos/t-1001.svg",
+      "age_days": 900,
+      "lines": [
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"48\" viewBox=\"0 0 160 48\">",
+        "  <rect width=\"160\" height=\"48\" rx=\"8\" fill=\"#22406B\"/>",
+        "  <text x=\"80\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ffffff\">SAMPLE SHOJI</text>",
+        "</svg>"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "logos/t-1002.svg",
+      "age_days": 12,
+      "lines": [
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"48\" viewBox=\"0 0 160 48\">",
+        "  <rect width=\"160\" height=\"48\" rx=\"8\" fill=\"#2E7D5B\"/>",
+        "  <text x=\"80\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ffffff\">DEMO BUTSURYU</text>",
+        "</svg>"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "icons/app-default.svg",
+      "age_days": 900,
+      "lines": [
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" viewBox=\"0 0 48 48\">",
+        "  <circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"#8A8F98\"/>",
+        "</svg>"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "bulk/t-1001/attr-template-a1f04c2e.csv",
+      "age_days": 700,
+      "lines": [
+        "email,name,app_name,employee_no,department",
+        "taro.yamada@example.invalid,山田 太郎,サンプル勤怠,E-0001,営業部",
+        "hanako.sato@example.invalid,佐藤 花子,サンプル勤怠,E-0002,総務部"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "bulk/t-1001/member-import-errors-5b7d90aa.csv",
+      "age_days": 280,
+      "lines": [
+        "email,name,app_name,employee_no,department,error",
+        "ichiro.suzuki@example.invalid,鈴木 一郎,デモ経費,E-0003,開発部,duplicate_email",
+        "misaki.ito@example.invalid,伊藤 美咲,デモ経費,E-0004,経理部,invalid_employee_no"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "bulk/t-1002/attr-errors-c03e6f18.csv",
+      "age_days": 3,
+      "lines": [
+        "email,name,app_name,employee_no,department,error",
+        "kenta.watanabe@example.invalid,渡辺 健太,デモ経費,L-0101,物流部,unknown_attribute"
+      ]
+    },
+    {
+      "zone": "brand-assets",
+      "key": "contracts/contract-ledger.csv",
+      "age_days": 400,
+      "lines": [
+        "company_id,company_name,license_count,usage_status,cancel_date,billing_contact_name,billing_address,billing_phone,billing_email",
+        "t-1001,サンプル商事株式会社,120,active,,中村 彩,東京都サンプル区見本町1-2-3,090-0000-0031,keiri@sample-shoji.example.invalid",
+        "t-1002,デモ物流株式会社,45,active,,高橋 誠,東京都サンプル区例示町4-5-6,090-0000-0032,soumu@demo-butsuryu.example.invalid",
+        "t-1003,見本工業株式会社,0,cancelled,2025-03-31,小林 直子,東京都サンプル区架空町7-8-9,090-0000-0033,kanri@mihon-kogyo.example.invalid"
+      ]
+    }
+  ]
+}
